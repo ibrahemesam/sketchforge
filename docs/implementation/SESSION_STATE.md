@@ -1,6 +1,6 @@
 # Sketch agent session state
 
-Last updated: 2026-11-29 (draw.io Basic frame stencils, code committed 8f66d59; docs closeout follows).
+Last updated: 2026-11-29 (draw.io Basic button stencils, code committed 20fc7fe; docs closeout follows).
 
 ## Objective
 
@@ -143,12 +143,13 @@ as 176c1c9: `shape=mxgraph.basic.rect` imports as a native Rectangle with the sa
 as a8cbc2c: `shape=mxgraph.basic.patternFillRect` imports as a native Rectangle and reports the solid fill. Basic ellipse stencils followed
 as 89aaa72: Donut and No Symbol import as native Ellipses with reported glyph changes. Basic callout stencils followed
 as be9fa73: six callout stencils import as Cloud, Ellipse or Rect bodies and report the missing tail. Basic frame stencils followed
-as 8f66d59: four frame stencils import as native Rectangles and report the missing inner border. This closeout records
+as 8f66d59: four frame stencils import as native Rectangles and report the missing inner border. Basic button stencils followed
+as 20fc7fe: plain and shaded buttons import as native Rectangles and report their bevel and shading. This closeout records
 the draw.io source port, the ADR-006 amendment, the BPMN aliases, the C4 properties,
 the SysML markers, the flowchart aliases,
 the ER flags and cardinality, the UML aliases, the floorplan aliases, the network aliases,
 the mermaid person stencil, the UML actor and class port, the basic pie stencil, the use
-case actor aliases, the hexagon alias, the Terminator stencil, the Decision stencil, the Delay stencil, the Document stencil, the Data palette flags, the Manual Input palette flags, the Manual Operation palette flags, the Preparation palette flags, the Off-Page palette flags, the Process palette flags, the Document palette flags, the Terminator palette flags, the Decision palette flags, the Delay palette flags, the Database palette flags, the On-Page palette flags, the UML Actor palette flags, the network palette wrap flags, the Pie palette flags, the flowchart storage aliases, the multi-document alias, the flowchart junction aliases, the Cloud palette font color, the Start stencil aliases, the Predefined Process approximation, the storage stencil reports, the Card stencil alias, the Basic Star palette style, the Basic pointed star aliases, the Basic polygon stencil aliases, the Basic triangle aliases, the core line vertex geometry, the Basic partial rectangle aliases and the Basic pattern fill rectangles and the Basic Donut and No Symbol stencils and the Basic callout stencils and the Basic frame stencils.
+case actor aliases, the hexagon alias, the Terminator stencil, the Decision stencil, the Delay stencil, the Document stencil, the Data palette flags, the Manual Input palette flags, the Manual Operation palette flags, the Preparation palette flags, the Off-Page palette flags, the Process palette flags, the Document palette flags, the Terminator palette flags, the Decision palette flags, the Delay palette flags, the Database palette flags, the On-Page palette flags, the UML Actor palette flags, the network palette wrap flags, the Pie palette flags, the flowchart storage aliases, the multi-document alias, the flowchart junction aliases, the Cloud palette font color, the Start stencil aliases, the Predefined Process approximation, the storage stencil reports, the Card stencil alias, the Basic Star palette style, the Basic pointed star aliases, the Basic polygon stencil aliases, the Basic triangle aliases, the core line vertex geometry, the Basic partial rectangle aliases and the Basic pattern fill rectangles and the Basic Donut and No Symbol stencils and the Basic callout stencils and the Basic frame stencils and the Basic button stencils.
 
 The full sidebar spec was implemented and verified in round 6 (see
 `.opencode/MEMORY.md`). Round 7 closed the transparent connector label gap.
