@@ -629,6 +629,8 @@ documentation closeout completes the round.
 
 **User redirect, draw.io Basic button stencils (code committed 20fc7fe).** The plain and shaded Basic button stencils now import as native Rectangles and report their bevel and shading. The focused test failed before the change and passes after it. THIRD_PARTY.md records the draw.io source.
 
+**User redirect, draw.io Basic corner rectangles (code committed 8793506).** The five Basic corner rectangle stencils now import as native Rectangles and report their corner changes. The focused test failed before the change and passes after it. THIRD_PARTY.md records the draw.io source.
+
 **Scope.**
 
 - A selection context resolver that classifies the current selection as document, single
