@@ -3240,6 +3240,48 @@ fn basic_partial_rectangles_import_as_rectangles_with_reports() {
 }
 
 #[test]
+fn basic_pattern_fill_rectangles_import_as_rectangles_with_reports() {
+    let fill_styles = ["diag", "diagRev", "vert", "hor", "grid", "diagGrid"];
+    let mut cells = String::new();
+    for (index, fill_style) in fill_styles.iter().enumerate() {
+        cells.push_str(&format!(
+            r#"<mxCell id="pattern-{index}" value="Pattern {index}" vertex="1" parent="1" style="verticalLabelPosition=bottom;verticalAlign=top;html=1;shape=mxgraph.basic.patternFillRect;fillStyle={fill_style};step=5;fillStrokeWidth=0.2;fillStrokeColor=#dddddd;">
+              <mxGeometry x="{}" y="0" width="120" height="60" as="geometry"/>
+            </mxCell>"#,
+            index * 130
+        ));
+    }
+    let xml = format!(
+        r#"<mxfile><diagram id="d" name="Basic"><mxGraphModel><root>
+        <mxCell id="0"/><mxCell id="1" parent="0"/>
+        {cells}
+      </root></mxGraphModel></diagram></mxfile>"#
+    );
+    let (pages, report) = drawio::import_str(&xml).unwrap();
+    let rectangles: Vec<&Node> = pages[0]
+        .doc
+        .nodes
+        .values()
+        .filter(|n| matches!(n.kind, NodeKind::Rect))
+        .collect();
+    assert_eq!(rectangles.len(), 6, "{rectangles:?}");
+    let pattern_reports: Vec<&str> = report
+        .approximated
+        .iter()
+        .filter(|d| d.reason == "basic pattern fill imported as a solid fill")
+        .map(|d| d.reason.as_str())
+        .collect();
+    assert_eq!(pattern_reports.len(), 6, "{report:?}");
+    assert!(
+        !report
+            .approximated
+            .iter()
+            .any(|d| d.reason.contains("unknown draw.io shape")),
+        "{report:?}"
+    );
+}
+
+#[test]
 fn basic_partial_rect_stencil_imports_as_rectangle_with_report() {
     let xml = r#"<mxfile><diagram id="d" name="Basic"><mxGraphModel><root>
         <mxCell id="0"/><mxCell id="1" parent="0"/>

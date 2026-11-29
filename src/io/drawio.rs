@@ -2229,6 +2229,16 @@ fn build_vertex(cell: &RawCell, st: &ParsedStyle, rect: Rect) -> (Node, Option<S
                 approximation = Some("partial rectangle imported as Rectangle".into());
                 NodeKind::Rect
             }
+            // Draw.io's Basic palette paints rectangles with diagonal, grid and
+            // other patterns. Native fills are solid, so the import reports
+            // the change. Ported from
+            // `src/main/webapp/js/diagramly/sidebar/Sidebar-Basic.js`,
+            // Copyright (c) 2020-2025 JGraph Holdings Ltd / draw.io AG,
+            // Apache-2.0. See `THIRD_PARTY.md`.
+            "patternFillRect" => {
+                approximation = Some("basic pattern fill imported as a solid fill".into());
+                NodeKind::Rect
+            }
             "" => NodeKind::Rect,
             other => {
                 approximation = Some(format!(
