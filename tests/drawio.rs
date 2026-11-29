@@ -3200,3 +3200,41 @@ fn drawio_line_shape_imports_as_native_line() {
         "{reimport_report:?}"
     );
 }
+
+#[test]
+fn basic_partial_rectangles_import_as_rectangles_with_reports() {
+    let xml = r#"<mxfile><diagram id="d" name="Basic"><mxGraphModel><root>
+        <mxCell id="0"/><mxCell id="1" parent="0"/>
+        <mxCell id="top-bottom" value="Top bottom" vertex="1" parent="1" style="shape=partialRectangle;whiteSpace=wrap;html=1;top=0;bottom=0;fillColor=none;">
+          <mxGeometry x="0" y="0" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="right-top-bottom" value="Right top bottom" vertex="1" parent="1" style="shape=partialRectangle;whiteSpace=wrap;html=1;right=0;top=0;bottom=0;fillColor=none;routingCenterX=-0.5;">
+          <mxGeometry x="130" y="0" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="bottom-right" value="Bottom right" vertex="1" parent="1" style="shape=partialRectangle;whiteSpace=wrap;html=1;bottom=0;right=0;fillColor=none;">
+          <mxGeometry x="260" y="0" width="120" height="60" as="geometry"/>
+        </mxCell>
+      </root></mxGraphModel></diagram></mxfile>"#;
+    let (pages, report) = drawio::import_str(xml).unwrap();
+    let rectangles: Vec<&Node> = pages[0]
+        .doc
+        .nodes
+        .values()
+        .filter(|n| matches!(n.kind, NodeKind::Rect))
+        .collect();
+    assert_eq!(rectangles.len(), 3, "{rectangles:?}");
+    let partial_reports: Vec<&str> = report
+        .approximated
+        .iter()
+        .filter(|d| d.reason == "partial rectangle imported as Rectangle")
+        .map(|d| d.reason.as_str())
+        .collect();
+    assert_eq!(partial_reports.len(), 3, "{report:?}");
+    assert!(
+        !report
+            .approximated
+            .iter()
+            .any(|d| d.reason.contains("unknown draw.io shape")),
+        "{report:?}"
+    );
+}
