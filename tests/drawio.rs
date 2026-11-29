@@ -3312,3 +3312,40 @@ fn basic_partial_rect_stencil_imports_as_rectangle_with_report() {
         "{report:?}"
     );
 }
+
+#[test]
+fn basic_ellipse_stencils_import_as_ellipses_with_reports() {
+    let xml = r#"<mxfile><diagram id="d" name="Basic"><mxGraphModel><root>
+        <mxCell id="0"/><mxCell id="1" parent="0"/>
+        <mxCell id="donut" value="Donut" vertex="1" parent="1" style="verticalLabelPosition=bottom;verticalAlign=top;html=1;shape=mxgraph.basic.donut;dx=25;perimeter=ellipsePerimeter;">
+          <mxGeometry x="0" y="0" width="100" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="no-symbol" value="No symbol" vertex="1" parent="1" style="verticalLabelPosition=bottom;verticalAlign=top;html=1;shape=mxgraph.basic.no_symbol;perimeter=ellipsePerimeter;">
+          <mxGeometry x="120" y="0" width="75" height="100" as="geometry"/>
+        </mxCell>
+      </root></mxGraphModel></diagram></mxfile>"#;
+    let (pages, report) = drawio::import_str(xml).unwrap();
+    let ellipses: Vec<&Node> = pages[0]
+        .doc
+        .nodes
+        .values()
+        .filter(|n| matches!(n.kind, NodeKind::Ellipse))
+        .collect();
+    assert_eq!(ellipses.len(), 2, "{ellipses:?}");
+    for reason in [
+        "basic donut imported as Ellipse",
+        "basic no symbol imported as Ellipse",
+    ] {
+        assert!(
+            report.approximated.iter().any(|d| d.reason == reason),
+            "{reason} missing from {report:?}"
+        );
+    }
+    assert!(
+        !report
+            .approximated
+            .iter()
+            .any(|d| d.reason.contains("unknown draw.io shape")),
+        "{report:?}"
+    );
+}
