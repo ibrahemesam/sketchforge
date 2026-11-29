@@ -613,6 +613,8 @@ documentation closeout completes the round.
 
 **User redirect, draw.io Basic triangle stencils (code committed 1b32fd5).** The Basic Orthogonal, Acute and Obtuse Triangle stencils now import as native triangles and report their glyph change. The focused test failed before the change and passes after it. THIRD_PARTY.md records the aliases.
 
+**User redirect, draw.io core line shape (code committed 408e641).** A `line;html=1;` vertex now imports as a native Line with endpoints at the left-middle and right-middle of its bounds. The focused test failed before the change and passes after it, including export and reimport. THIRD_PARTY.md records the draw.io source.
+
 **Scope.**
 
 - A selection context resolver that classifies the current selection as document, single
