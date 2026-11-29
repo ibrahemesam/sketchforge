@@ -615,6 +615,8 @@ documentation closeout completes the round.
 
 **User redirect, draw.io core line shape (code committed 408e641).** A `line;html=1;` vertex now imports as a native Line with endpoints at the left-middle and right-middle of its bounds. The focused test failed before the change and passes after it, including export and reimport. THIRD_PARTY.md records the draw.io source.
 
+**User redirect, draw.io Basic partial rectangles (code committed 421a1e7).** `shape=partialRectangle` now imports as a native Rectangle and reports the missing sides. The focused test failed before the change and passes after it. THIRD_PARTY.md records the draw.io source.
+
 **Scope.**
 
 - A selection context resolver that classifies the current selection as document, single
