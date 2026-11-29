@@ -3453,3 +3453,38 @@ fn basic_frame_stencils_import_as_rectangles_with_reports() {
         "{report:?}"
     );
 }
+
+#[test]
+fn basic_button_stencils_import_as_rectangles_with_reports() {
+    let xml = r#"<mxfile><diagram id="d" name="Basic"><mxGraphModel><root>
+        <mxCell id="0"/><mxCell id="1" parent="0"/>
+        <mxCell id="button" value="Button" vertex="1" parent="1" style="labelPosition=center;verticalLabelPosition=middle;align=center;html=1;shape=mxgraph.basic.button;dx=10;whiteSpace=wrap;">
+          <mxGeometry x="0" y="0" width="100" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="shaded" value="Shaded" vertex="1" parent="1" style="labelPosition=center;verticalLabelPosition=middle;align=center;html=1;shape=mxgraph.basic.shaded_button;dx=10;fillColor=#E6E6E6;strokeColor=none;whiteSpace=wrap;">
+          <mxGeometry x="120" y="0" width="100" height="60" as="geometry"/>
+        </mxCell>
+      </root></mxGraphModel></diagram></mxfile>"#;
+    let (pages, report) = drawio::import_str(xml).unwrap();
+    let rectangles: Vec<&Node> = pages[0]
+        .doc
+        .nodes
+        .values()
+        .filter(|n| matches!(n.kind, NodeKind::Rect))
+        .collect();
+    assert_eq!(rectangles.len(), 2, "{rectangles:?}");
+    let button_reports: Vec<&str> = report
+        .approximated
+        .iter()
+        .filter(|d| d.reason == "basic button imported as Rectangle")
+        .map(|d| d.reason.as_str())
+        .collect();
+    assert_eq!(button_reports.len(), 2, "{report:?}");
+    assert!(
+        !report
+            .approximated
+            .iter()
+            .any(|d| d.reason.contains("unknown draw.io shape")),
+        "{report:?}"
+    );
+}

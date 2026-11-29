@@ -2293,6 +2293,16 @@ fn build_vertex(cell: &RawCell, st: &ParsedStyle, rect: Rect) -> (Node, Option<S
                 approximation = Some("basic frame stencil imported as Rectangle".into());
                 NodeKind::Rect
             }
+            // Draw.io's Basic palette has plain and shaded button stencils.
+            // Their bevel and shading are not native styles, so the import
+            // keeps the Rectangle body and reports the change. Ported from
+            // `src/main/webapp/js/diagramly/sidebar/Sidebar-Basic.js`,
+            // Copyright (c) 2020-2025 JGraph Holdings Ltd / draw.io AG,
+            // Apache-2.0. See `THIRD_PARTY.md`.
+            "button" | "shaded_button" => {
+                approximation = Some("basic button imported as Rectangle".into());
+                NodeKind::Rect
+            }
             "" => NodeKind::Rect,
             other => {
                 approximation = Some(format!(
