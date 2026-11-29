@@ -3238,3 +3238,35 @@ fn basic_partial_rectangles_import_as_rectangles_with_reports() {
         "{report:?}"
     );
 }
+
+#[test]
+fn basic_partial_rect_stencil_imports_as_rectangle_with_report() {
+    let xml = r#"<mxfile><diagram id="d" name="Basic"><mxGraphModel><root>
+        <mxCell id="0"/><mxCell id="1" parent="0"/>
+        <mxCell id="stencil" value="Partial" vertex="1" parent="1" style="verticalLabelPosition=bottom;verticalAlign=top;html=1;shape=mxgraph.basic.rect;fillColor2=none;strokeWidth=1;size=20;indent=5;">
+          <mxGeometry x="0" y="0" width="120" height="60" as="geometry"/>
+        </mxCell>
+      </root></mxGraphModel></diagram></mxfile>"#;
+    let (pages, report) = drawio::import_str(xml).unwrap();
+    let imported = pages[0]
+        .doc
+        .nodes
+        .values()
+        .find(|n| n.label == "Partial")
+        .expect("imported partial rectangle");
+    assert!(matches!(imported.kind, NodeKind::Rect), "{imported:?}");
+    assert!(
+        report
+            .approximated
+            .iter()
+            .any(|d| d.reason == "partial rectangle imported as Rectangle"),
+        "{report:?}"
+    );
+    assert!(
+        !report
+            .approximated
+            .iter()
+            .any(|d| d.reason.contains("unknown draw.io shape")),
+        "{report:?}"
+    );
+}

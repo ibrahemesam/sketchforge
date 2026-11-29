@@ -2219,12 +2219,13 @@ fn build_vertex(cell: &RawCell, st: &ParsedStyle, rect: Rect) -> (Node, Option<S
                 b: v2(rect.w, rect.h * 0.5),
             },
             // Draw.io's Basic palette has partial rectangles that omit selected
-            // sides. The native Rectangle keeps all four sides, so the import
-            // reports the difference. Ported from
+            // sides, both as `partialRectangle` and as the `rect` stencil with
+            // size and indent flags. The native Rectangle keeps all four sides,
+            // so the import reports the difference. Ported from
             // `src/main/webapp/js/diagramly/sidebar/Sidebar-Basic.js`,
             // Copyright (c) 2020-2025 JGraph Holdings Ltd / draw.io AG,
             // Apache-2.0. See `THIRD_PARTY.md`.
-            "partialRectangle" => {
+            "partialRectangle" | "rect" => {
                 approximation = Some("partial rectangle imported as Rectangle".into());
                 NodeKind::Rect
             }
