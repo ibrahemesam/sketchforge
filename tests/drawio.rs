@@ -3488,3 +3488,47 @@ fn basic_button_stencils_import_as_rectangles_with_reports() {
         "{report:?}"
     );
 }
+
+#[test]
+fn basic_corner_rectangle_stencils_import_as_rectangles_with_reports() {
+    let xml = r#"<mxfile><diagram id="d" name="Basic"><mxGraphModel><root>
+        <mxCell id="0"/><mxCell id="1" parent="0"/>
+        <mxCell id="diag-snip" value="Diagonal snip" vertex="1" parent="1" style="verticalLabelPosition=bottom;verticalAlign=top;html=1;shape=mxgraph.basic.diag_snip_rect;dx=6;whiteSpace=wrap;">
+          <mxGeometry x="0" y="0" width="100" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="diag-round" value="Diagonal round" vertex="1" parent="1" style="verticalLabelPosition=bottom;verticalAlign=top;html=1;shape=mxgraph.basic.diag_round_rect;dx=6;whiteSpace=wrap;">
+          <mxGeometry x="110" y="0" width="100" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="corner-round" value="Corner round" vertex="1" parent="1" style="verticalLabelPosition=bottom;verticalAlign=top;html=1;shape=mxgraph.basic.corner_round_rect;dx=6;whiteSpace=wrap;">
+          <mxGeometry x="220" y="0" width="100" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="three-corner" value="Three corner" vertex="1" parent="1" style="verticalLabelPosition=bottom;verticalAlign=top;html=1;shape=mxgraph.basic.three_corner_round_rect;dx=6;whiteSpace=wrap;">
+          <mxGeometry x="330" y="0" width="100" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="plaque" value="Plaque" vertex="1" parent="1" style="verticalLabelPosition=bottom;verticalAlign=top;html=1;shape=mxgraph.basic.plaque;dx=6;whiteSpace=wrap;">
+          <mxGeometry x="440" y="0" width="100" height="60" as="geometry"/>
+        </mxCell>
+      </root></mxGraphModel></diagram></mxfile>"#;
+    let (pages, report) = drawio::import_str(xml).unwrap();
+    let rectangles: Vec<&Node> = pages[0]
+        .doc
+        .nodes
+        .values()
+        .filter(|n| matches!(n.kind, NodeKind::Rect))
+        .collect();
+    assert_eq!(rectangles.len(), 5, "{rectangles:?}");
+    let corner_reports: Vec<&str> = report
+        .approximated
+        .iter()
+        .filter(|d| d.reason == "basic corner rectangle imported as Rectangle")
+        .map(|d| d.reason.as_str())
+        .collect();
+    assert_eq!(corner_reports.len(), 5, "{report:?}");
+    assert!(
+        !report
+            .approximated
+            .iter()
+            .any(|d| d.reason.contains("unknown draw.io shape")),
+        "{report:?}"
+    );
+}

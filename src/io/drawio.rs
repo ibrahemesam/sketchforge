@@ -2303,6 +2303,20 @@ fn build_vertex(cell: &RawCell, st: &ParsedStyle, rect: Rect) -> (Node, Option<S
                 approximation = Some("basic button imported as Rectangle".into());
                 NodeKind::Rect
             }
+            // Draw.io's Basic palette has rectangles with snipped, rounded or
+            // three-cornered edges. Native Rectangle keeps the box but drops
+            // the corner treatment. Ported from
+            // `src/main/webapp/js/diagramly/sidebar/Sidebar-Basic.js`,
+            // Copyright (c) 2020-2025 JGraph Holdings Ltd / draw.io AG,
+            // Apache-2.0. See `THIRD_PARTY.md`.
+            "diag_snip_rect"
+            | "diag_round_rect"
+            | "corner_round_rect"
+            | "three_corner_round_rect"
+            | "plaque" => {
+                approximation = Some("basic corner rectangle imported as Rectangle".into());
+                NodeKind::Rect
+            }
             "" => NodeKind::Rect,
             other => {
                 approximation = Some(format!(
