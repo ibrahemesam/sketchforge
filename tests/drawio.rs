@@ -3412,3 +3412,44 @@ fn basic_callout_stencils_import_with_reported_tails() {
         "{report:?}"
     );
 }
+
+#[test]
+fn basic_frame_stencils_import_as_rectangles_with_reports() {
+    let xml = r#"<mxfile><diagram id="d" name="Basic"><mxGraphModel><root>
+        <mxCell id="0"/><mxCell id="1" parent="0"/>
+        <mxCell id="frame" value="Frame" vertex="1" parent="1" style="verticalLabelPosition=bottom;verticalAlign=top;html=1;shape=mxgraph.basic.frame;dx=10;whiteSpace=wrap;">
+          <mxGeometry x="0" y="0" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="rounded" value="Rounded" vertex="1" parent="1" style="verticalLabelPosition=bottom;verticalAlign=top;html=1;shape=mxgraph.basic.rounded_frame;dx=10;whiteSpace=wrap;">
+          <mxGeometry x="130" y="0" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="plaque" value="Plaque" vertex="1" parent="1" style="verticalLabelPosition=bottom;verticalAlign=top;html=1;shape=mxgraph.basic.plaque_frame;dx=10;whiteSpace=wrap;">
+          <mxGeometry x="260" y="0" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="corner" value="Corner" vertex="1" parent="1" style="verticalLabelPosition=bottom;verticalAlign=top;html=1;shape=mxgraph.basic.frame_corner;dx=10;whiteSpace=wrap;">
+          <mxGeometry x="390" y="0" width="120" height="60" as="geometry"/>
+        </mxCell>
+      </root></mxGraphModel></diagram></mxfile>"#;
+    let (pages, report) = drawio::import_str(xml).unwrap();
+    let rectangles: Vec<&Node> = pages[0]
+        .doc
+        .nodes
+        .values()
+        .filter(|n| matches!(n.kind, NodeKind::Rect))
+        .collect();
+    assert_eq!(rectangles.len(), 4, "{rectangles:?}");
+    let frame_reports: Vec<&str> = report
+        .approximated
+        .iter()
+        .filter(|d| d.reason == "basic frame stencil imported as Rectangle")
+        .map(|d| d.reason.as_str())
+        .collect();
+    assert_eq!(frame_reports.len(), 4, "{report:?}");
+    assert!(
+        !report
+            .approximated
+            .iter()
+            .any(|d| d.reason.contains("unknown draw.io shape")),
+        "{report:?}"
+    );
+}

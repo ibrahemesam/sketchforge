@@ -2283,6 +2283,16 @@ fn build_vertex(cell: &RawCell, st: &ParsedStyle, rect: Rect) -> (Node, Option<S
                 approximation = Some("basic callout tail is not represented".into());
                 NodeKind::Rect
             }
+            // Draw.io's Basic palette has four decorative frame stencils. The
+            // native Rectangle keeps the body but drops the inner border.
+            // Ported from
+            // `src/main/webapp/js/diagramly/sidebar/Sidebar-Basic.js`,
+            // Copyright (c) 2020-2025 JGraph Holdings Ltd / draw.io AG,
+            // Apache-2.0. See `THIRD_PARTY.md`.
+            "frame" | "rounded_frame" | "plaque_frame" | "frame_corner" => {
+                approximation = Some("basic frame stencil imported as Rectangle".into());
+                NodeKind::Rect
+            }
             "" => NodeKind::Rect,
             other => {
                 approximation = Some(format!(
