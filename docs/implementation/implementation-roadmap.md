@@ -625,6 +625,8 @@ documentation closeout completes the round.
 
 **User redirect, draw.io Basic callout stencils (code committed be9fa73).** The six Basic callout stencils now import as Cloud, Ellipse or Rect bodies and report the missing tail. The focused test failed before the change and passes after it. THIRD_PARTY.md records the draw.io source.
 
+**User redirect, draw.io Basic frame stencils (code committed 8f66d59).** The four Basic frame stencils now import as native Rectangles and report the missing inner border. The focused test failed before the change and passes after it. THIRD_PARTY.md records the draw.io source.
+
 **Scope.**
 
 - A selection context resolver that classifies the current selection as document, single
