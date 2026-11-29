@@ -623,6 +623,8 @@ documentation closeout completes the round.
 
 **User redirect, draw.io Basic ellipse stencils (code committed 89aaa72).** The Basic Donut and No Symbol stencils now import as native Ellipses and report the missing glyph details. The focused test failed before the change and passes after it. THIRD_PARTY.md records the draw.io source.
 
+**User redirect, draw.io Basic callout stencils (code committed be9fa73).** The six Basic callout stencils now import as Cloud, Ellipse or Rect bodies and report the missing tail. The focused test failed before the change and passes after it. THIRD_PARTY.md records the draw.io source.
+
 **Scope.**
 
 - A selection context resolver that classifies the current selection as document, single
