@@ -621,6 +621,8 @@ documentation closeout completes the round.
 
 **User redirect, draw.io Basic pattern fill rectangles (code committed a8cbc2c).** `shape=mxgraph.basic.patternFillRect` now imports as a native Rectangle and reports the solid fill. The focused test failed before the change and passes after it. THIRD_PARTY.md records the draw.io source.
 
+**User redirect, draw.io Basic ellipse stencils (code committed 89aaa72).** The Basic Donut and No Symbol stencils now import as native Ellipses and report the missing glyph details. The focused test failed before the change and passes after it. THIRD_PARTY.md records the draw.io source.
+
 **Scope.**
 
 - A selection context resolver that classifies the current selection as document, single
