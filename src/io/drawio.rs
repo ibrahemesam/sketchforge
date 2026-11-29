@@ -2209,10 +2209,15 @@ fn build_vertex(cell: &RawCell, st: &ParsedStyle, rect: Rect) -> (Node, Option<S
                 points: 5,
                 inner: 0.5,
             },
-            "line" => {
-                approximation = Some("line shape imported as a rectangle".into());
-                NodeKind::Rect
-            }
+            // Draw.io's line vertex paints from the left-middle to the
+            // right-middle of its bounds. Ported from
+            // `src/main/webapp/mxgraph/src/shape/mxLine.js`,
+            // Copyright (c) 2006-2015 JGraph Holdings Ltd / draw.io AG,
+            // Apache-2.0. See `THIRD_PARTY.md`.
+            "line" => NodeKind::Line {
+                a: v2(0.0, rect.h * 0.5),
+                b: v2(rect.w, rect.h * 0.5),
+            },
             "" => NodeKind::Rect,
             other => {
                 approximation = Some(format!(

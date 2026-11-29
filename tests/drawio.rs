@@ -3151,3 +3151,52 @@ fn basic_triangle_stencils_import_as_native_triangles() {
     assert_eq!(round_trip.len(), 3, "{round_trip:?}");
     assert!(round_trip.iter().all(|count| *count == 3), "{round_trip:?}");
 }
+
+#[test]
+fn drawio_line_shape_imports_as_native_line() {
+    let xml = r#"<mxfile><diagram id="d" name="Line"><mxGraphModel><root>
+        <mxCell id="0"/><mxCell id="1" parent="0"/>
+        <mxCell id="line" value="Divider" vertex="1" parent="1" style="line;html=1;">
+          <mxGeometry x="10" y="20" width="120" height="40" as="geometry"/>
+        </mxCell>
+      </root></mxGraphModel></diagram></mxfile>"#;
+    let (pages, report) = drawio::import_str(xml).unwrap();
+    let imported = pages[0]
+        .doc
+        .nodes
+        .values()
+        .find(|n| n.label == "Divider")
+        .expect("imported line");
+    match imported.kind {
+        NodeKind::Line { a, b } => {
+            assert_eq!(a, drawio_rs::geom::v2(0.0, 20.0));
+            assert_eq!(b, drawio_rs::geom::v2(120.0, 20.0));
+        }
+        ref other => panic!("expected Line, got {other:?}"),
+    }
+    assert!(
+        !report
+            .approximated
+            .iter()
+            .any(|d| d.reason.contains("line shape imported as a rectangle")),
+        "{report:?}"
+    );
+
+    let text = drawio::export(&[("Line", &pages[0].doc)]);
+    assert!(text.contains("line;html=1;"), "{text}");
+    let (reimported, reimport_report) = drawio::import_str(&text).unwrap();
+    let round_trip = reimported[0]
+        .doc
+        .nodes
+        .values()
+        .find(|n| n.label == "Divider")
+        .expect("round-tripped line");
+    assert!(matches!(round_trip.kind, NodeKind::Line { .. }));
+    assert!(
+        !reimport_report
+            .approximated
+            .iter()
+            .any(|d| d.reason.contains("line shape imported as a rectangle")),
+        "{reimport_report:?}"
+    );
+}
