@@ -3349,3 +3349,66 @@ fn basic_ellipse_stencils_import_as_ellipses_with_reports() {
         "{report:?}"
     );
 }
+
+#[test]
+fn basic_callout_stencils_import_with_reported_tails() {
+    let xml = r#"<mxfile><diagram id="d" name="Basic"><mxGraphModel><root>
+        <mxCell id="0"/><mxCell id="1" parent="0"/>
+        <mxCell id="cloud-callout" value="Cloud callout" vertex="1" parent="1" style="verticalLabelPosition=bottom;verticalAlign=top;html=1;shape=mxgraph.basic.cloud_callout;">
+          <mxGeometry x="0" y="0" width="90" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="cloud-rect" value="Cloud rectangle" vertex="1" parent="1" style="verticalLabelPosition=bottom;verticalAlign=top;html=1;shape=mxgraph.basic.cloud_rect;">
+          <mxGeometry x="110" y="0" width="120" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="loud-callout" value="Loud callout" vertex="1" parent="1" style="verticalLabelPosition=bottom;verticalAlign=top;html=1;shape=mxgraph.basic.loud_callout;">
+          <mxGeometry x="250" y="0" width="100" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="oval-callout" value="Oval callout" vertex="1" parent="1" style="verticalLabelPosition=bottom;verticalAlign=top;html=1;shape=mxgraph.basic.oval_callout;">
+          <mxGeometry x="370" y="0" width="100" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="rect-callout" value="Rect callout" vertex="1" parent="1" style="verticalLabelPosition=bottom;verticalAlign=top;html=1;shape=mxgraph.basic.rectCallout;dx=30;dy=15;boundedLbl=1;">
+          <mxGeometry x="490" y="0" width="100" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="round-callout" value="Round callout" vertex="1" parent="1" style="verticalLabelPosition=bottom;verticalAlign=top;html=1;shape=mxgraph.basic.roundRectCallout;dx=30;dy=15;size=5;boundedLbl=1;">
+          <mxGeometry x="610" y="0" width="100" height="60" as="geometry"/>
+        </mxCell>
+      </root></mxGraphModel></diagram></mxfile>"#;
+    let (pages, report) = drawio::import_str(xml).unwrap();
+    let nodes: Vec<&Node> = pages[0].doc.nodes.values().collect();
+    assert_eq!(nodes.len(), 6, "{nodes:?}");
+    assert_eq!(
+        nodes.iter().filter(|n| n.name == "Cloud").count(),
+        3,
+        "{nodes:?}"
+    );
+    assert_eq!(
+        nodes
+            .iter()
+            .filter(|n| matches!(n.kind, NodeKind::Ellipse))
+            .count(),
+        1,
+        "{nodes:?}"
+    );
+    assert_eq!(
+        nodes
+            .iter()
+            .filter(|n| matches!(n.kind, NodeKind::Rect))
+            .count(),
+        2,
+        "{nodes:?}"
+    );
+    let tail_reports: Vec<&str> = report
+        .approximated
+        .iter()
+        .filter(|d| d.reason == "basic callout tail is not represented")
+        .map(|d| d.reason.as_str())
+        .collect();
+    assert_eq!(tail_reports.len(), 6, "{report:?}");
+    assert!(
+        !report
+            .approximated
+            .iter()
+            .any(|d| d.reason.contains("unknown draw.io shape")),
+        "{report:?}"
+    );
+}

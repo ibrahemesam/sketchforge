@@ -1908,6 +1908,17 @@ fn usecase_actor_registry_for_shape(shape: Option<&str>) -> Option<&'static str>
     }
 }
 
+// Draw.io's Basic palette has Cloud Callout, Cloud Rectangle and Loud Callout
+// stencils. They keep the native Cloud outline but drop the tail. Ported from
+// `src/main/webapp/js/diagramly/sidebar/Sidebar-Basic.js`, Copyright (c)
+// 2020-2025 JGraph Holdings Ltd / draw.io AG, Apache-2.0. See `THIRD_PARTY.md`.
+fn basic_callout_registry_for_shape(shape: Option<&str>) -> Option<&'static str> {
+    match shape.map(leaves)?.to_ascii_lowercase().as_str() {
+        "cloud_callout" | "cloud_rect" | "loud_callout" => Some("cloud"),
+        _ => None,
+    }
+}
+
 fn registry_vertex(reg: &str, st: &ParsedStyle, rect: Rect, value: &str) -> Option<Node> {
     let def = crate::registry::by_id(reg)?;
     let mut n = crate::registry::build(def, rect, None);
@@ -2045,6 +2056,12 @@ fn build_vertex(cell: &RawCell, st: &ParsedStyle, rect: Rect) -> (Node, Option<S
         let quarter = st.num("startAngle") == Some(0.0) && st.num("endAngle") == Some(0.25);
         let loss = (!quarter).then(|| "pie angles are imported as a quarter slice".into());
         return (n, loss);
+    }
+    if let Some(reg) = basic_callout_registry_for_shape(shape)
+        && let Some(n) = registry_vertex(reg, st, rect, &value)
+    {
+        approximation = Some("basic callout tail is not represented".into());
+        return (n, approximation);
     }
     if let Some(reg) = usecase_actor_registry_for_shape(shape)
         && let Some(n) = registry_vertex(reg, st, rect, &value)
@@ -2252,6 +2269,19 @@ fn build_vertex(cell: &RawCell, st: &ParsedStyle, rect: Rect) -> (Node, Option<S
             "no_symbol" => {
                 approximation = Some("basic no symbol imported as Ellipse".into());
                 NodeKind::Ellipse
+            }
+            // Draw.io's Basic palette also has oval and rectangular callouts.
+            // The native shapes keep the body but drop the tail. Ported from
+            // `src/main/webapp/js/diagramly/sidebar/Sidebar-Basic.js`,
+            // Copyright (c) 2020-2025 JGraph Holdings Ltd / draw.io AG,
+            // Apache-2.0. See `THIRD_PARTY.md`.
+            "oval_callout" => {
+                approximation = Some("basic callout tail is not represented".into());
+                NodeKind::Ellipse
+            }
+            "rectCallout" | "roundRectCallout" => {
+                approximation = Some("basic callout tail is not represented".into());
+                NodeKind::Rect
             }
             "" => NodeKind::Rect,
             other => {
